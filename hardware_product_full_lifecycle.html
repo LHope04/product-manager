@@ -1,0 +1,264 @@
+
+<h2 class="sr-only">硬件产品从定义到销售的完整生命周期流程图，共分8个阶段</h2>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans SC', var(--font-sans); }
+.phase-nav { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 20px; }
+.phase-btn { font-family: inherit; font-size: 12px; font-weight: 500; padding: 6px 12px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); color: var(--color-text-secondary); cursor: pointer; transition: all .2s; white-space: nowrap; }
+.phase-btn:hover { border-color: var(--color-border-secondary); color: var(--color-text-primary); }
+.phase-btn.active { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; font-weight: 500; }
+.phase-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 12px; display: none; }
+.phase-card.active { display: block; }
+.phase-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.phase-num { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+.phase-title { font-size: 16px; font-weight: 500; color: var(--color-text-primary); }
+.phase-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.section-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin: 16px 0 8px; padding-bottom: 6px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.task-list { list-style: none; padding: 0; }
+.task-list li { font-size: 13px; color: var(--color-text-secondary); padding: 5px 0; padding-left: 18px; position: relative; line-height: 1.6; }
+.task-list li::before { content: ''; position: absolute; left: 0; top: 11px; width: 8px; height: 8px; border-radius: 50%; }
+.deliverables { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+.duration-bar { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 12px; border-radius: var(--border-radius-md); background: var(--color-background-secondary); }
+.duration-bar span { font-size: 12px; color: var(--color-text-secondary); }
+.duration-bar strong { font-size: 13px; color: var(--color-text-primary); font-weight: 500; }
+.ref-companies { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.ref-tag { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: var(--color-background-secondary); color: var(--color-text-secondary); }
+.gate { margin-top: 12px; padding: 10px 14px; border-radius: var(--border-radius-md); border-left: 3px solid; font-size: 12px; line-height: 1.6; }
+.timeline-bar { display: flex; gap: 2px; margin-bottom: 16px; }
+.tl-seg { height: 6px; border-radius: 3px; transition: opacity .2s; cursor: pointer; }
+.tl-seg:hover { opacity: 0.8; }
+.click-hint { font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 12px; }
+</style>
+
+<div class="click-hint">↓ 点击阶段按钮或时间线色块切换查看各阶段详情</div>
+
+<div class="timeline-bar" id="timeline"></div>
+<div class="phase-nav" id="nav"></div>
+<div id="content"></div>
+
+<script>
+const phases = [
+  {
+    id: 0, name: "市场洞察与立项", short: "① 立项", duration: "1-2个月",
+    color: "#534AB7", bgColor: "#EEEDFE", textColor: "#3C3489", tagBg: "#CECBF6",
+    gateTitle: "立项评审 Gate 0", gateColor: "#534AB7",
+    gate: "需通过：市场规模≥目标值、技术可行性论证通过、ROI预估达标、高管签字",
+    refs: ["大疆", "影石", "Anker", "追觅"],
+    tasks: [
+      { title: "核心工作", items: [
+        "市场调研：目标用户画像、痛点挖掘、竞品拆机分析（BOM成本逆向）",
+        "技术预研：核心技术可行性验证（如大疆的云台算法、影石的全景拼接）",
+        "商业论证：TAM/SAM/SOM市场规模估算、定价策略、毛利模型",
+        "立项报告：产品愿景、目标用户、核心卖点USP、初步技术方案",
+        "专利检索与FTO(Freedom to Operate)分析"
+      ]},
+      { title: "关键交付物", tags: ["MRD市场需求文档", "立项报告", "竞品分析报告", "技术预研报告", "财务模型"] },
+    ]
+  },
+  {
+    id: 1, name: "产品定义与规划", short: "② 定义", duration: "1-3个月",
+    color: "#0F6E56", bgColor: "#E1F5EE", textColor: "#085041", tagBg: "#9FE1CB",
+    gateTitle: "需求冻结 Gate 1", gateColor: "#0F6E56",
+    gate: "PRD评审通过、ID/CMF方案确认、BOM成本目标锁定、开发排期确认",
+    refs: ["大疆", "影石", "Anker"],
+    tasks: [
+      { title: "核心工作", items: [
+        "PRD编写：功能规格、性能指标、用户场景、优先级排序（P0/P1/P2）",
+        "ID工业设计：外观概念草图→3D渲染→CMF(颜色/材质/表面处理)定义",
+        "系统架构设计：硬件框图、软件架构、通信协议选型",
+        "供应链预评估：核心器件选型、长周期物料提前锁定",
+        "知识产权布局：核心专利申请、外观设计专利"
+      ]},
+      { title: "关键交付物", tags: ["PRD", "ID设计方案", "系统架构文档", "BOM初版", "项目计划书"] },
+    ]
+  },
+  {
+    id: 2, name: "工程开发（EVT）", short: "③ EVT", duration: "3-6个月",
+    color: "#185FA5", bgColor: "#E6F1FB", textColor: "#0C447C", tagBg: "#B5D4F4",
+    gateTitle: "EVT Exit Gate 2", gateColor: "#185FA5",
+    gate: "核心功能验证通过、关键性能指标达标≥80%、主要设计风险已识别并有对策",
+    refs: ["大疆", "影石", "Anker", "追觅"],
+    tasks: [
+      { title: "硬件开发", items: [
+        "原理图设计与评审 → PCB Layout → 打样（通常2-3轮迭代）",
+        "结构设计：3D建模 → 手板验证 → 堆叠优化",
+        "电池/电源方案设计与安全测试",
+        "天线设计与射频调试（Wi-Fi/BLE/GPS等）",
+        "热设计仿真与验证"
+      ]},
+      { title: "软件/固件开发", items: [
+        "BSP/驱动开发、RTOS/裸机固件",
+        "核心算法开发与移植（图像处理、运动控制、传感器融合等）",
+        "App原型开发（功能验证版）",
+        "云端/后台服务搭建"
+      ]},
+      { title: "关键交付物", tags: ["EVT样机", "测试报告", "问题清单", "DFMEA"] },
+    ]
+  },
+  {
+    id: 3, name: "设计验证（DVT）", short: "④ DVT", duration: "2-4个月",
+    color: "#993C1D", bgColor: "#FAECE7", textColor: "#712B13", tagBg: "#F5C4B3",
+    gateTitle: "DVT Exit Gate 3", gateColor: "#993C1D",
+    gate: "全部性能指标达标、可靠性测试通过、模具开模评审通过、认证预测试通过",
+    refs: ["大疆", "影石", "Anker"],
+    tasks: [
+      { title: "核心工作", items: [
+        "设计冻结：原理图/PCB/结构设计锁定",
+        "可靠性测试：跌落、振动、高低温循环、盐雾、防水(IPxx)",
+        "EMC预测试与整改（为FCC/CE认证做准备）",
+        "DFM(面向制造设计)评审：与模具厂/SMT厂联合评审",
+        "模具开模（T0→T1→T2，通常需要2-3次试模）",
+        "安全认证送样：UL/CB/3C等"
+      ]},
+      { title: "软件/固件", items: [
+        "功能完整性验证、全场景测试",
+        "OTA升级机制验证",
+        "App Beta版本开发与内测"
+      ]},
+      { title: "关键交付物", tags: ["DVT样机", "可靠性报告", "DFM报告", "模具T1", "EMC报告"] },
+    ]
+  },
+  {
+    id: 4, name: "生产验证（PVT）", short: "⑤ PVT", duration: "1-2个月",
+    color: "#993556", bgColor: "#FBEAF0", textColor: "#72243E", tagBg: "#F4C0D1",
+    gateTitle: "PVT Exit / 量产放行 Gate 4", gateColor: "#993556",
+    gate: "产线直通率≥目标值（通常≥95%）、全部认证证书获取、包装/配件齐套、品质标准确认",
+    refs: ["大疆", "Anker", "追觅"],
+    tasks: [
+      { title: "核心工作", items: [
+        "小批量试产（50-500台），验证产线工艺与良率",
+        "产线工装/治具开发与调试",
+        "SOP(标准作业程序)编写与产线培训",
+        "SMT/组装/测试/包装全流程打通",
+        "来料检验标准(IQC)与成品检验标准(OQC)建立",
+        "可靠性抽检与加速老化测试"
+      ]},
+      { title: "认证与合规", items: [
+        "国内：3C、SRRC(无线型号核准)",
+        "北美：FCC、UL/ETL",
+        "欧洲：CE(RED/LVD/EMC)、RoHS、REACH、WEEE",
+        "其他：MFi(苹果)、Qi(无线充电)等生态认证"
+      ]},
+      { title: "关键交付物", tags: ["PVT样机", "量产BOM", "SOP文件", "认证证书", "测试规范"] },
+    ]
+  },
+  {
+    id: 5, name: "量产爬坡（MP）", short: "⑥ 量产", duration: "1-3个月",
+    color: "#3B6D11", bgColor: "#EAF3DE", textColor: "#27500A", tagBg: "#C0DD97",
+    gateTitle: "量产稳定 Gate 5", gateColor: "#3B6D11",
+    gate: "日产能达标、良率稳定≥97%、供应链稳定、备货达上市需求量",
+    refs: ["大疆", "Anker", "追觅"],
+    tasks: [
+      { title: "核心工作", items: [
+        "产能爬坡：日产量逐步提升至目标",
+        "良率优化：SPC统计过程控制、持续改善",
+        "供应链管理：安全库存建立、二供/三供导入",
+        "成本优化：VA/VE(价值分析/价值工程)、工艺优化降本",
+        "售后备件体系建立",
+        "首批出货质量特别关注（Golden Sample留样）"
+      ]},
+      { title: "关键交付物", tags: ["量产产品", "SPC报告", "成本明细", "供应商清单", "质量月报"] },
+    ]
+  },
+  {
+    id: 6, name: "上市与营销", short: "⑦ 上市", duration: "1-2个月（与量产并行）",
+    color: "#854F0B", bgColor: "#FAEEDA", textColor: "#633806", tagBg: "#FAC775",
+    gateTitle: "上市 Gate 6", gateColor: "#854F0B",
+    gate: "营销物料齐套、渠道库存到位、售后体系就绪、定价与促销方案确认",
+    refs: ["大疆", "影石", "Anker"],
+    tasks: [
+      { title: "渠道与平台", items: [
+        "线上：亚马逊/独立站/天猫/京东，Listing优化、A+页面",
+        "线下：大疆旗舰店、百思买、运营商渠道",
+        "众筹：Kickstarter/Indiegogo（影石/Anker常用策略）",
+        "分销商/代理商体系搭建与培训"
+      ]},
+      { title: "品牌与营销", items: [
+        "发布会/媒体品鉴会策划执行",
+        "KOL/KOC种草：YouTube/B站/小红书等",
+        "产品视频/TVC制作",
+        "社交媒体运营与社群搭建",
+        "PR公关稿件与媒体评测送样"
+      ]},
+      { title: "关键交付物", tags: ["营销方案", "产品页面", "媒体Kit", "定价表", "渠道合同"] },
+    ]
+  },
+  {
+    id: 7, name: "售后与迭代", short: "⑧ 迭代", duration: "持续进行",
+    color: "#5F5E5A", bgColor: "#F1EFE8", textColor: "#444441", tagBg: "#D3D1C7",
+    gateTitle: "产品生命周期管理", gateColor: "#5F5E5A",
+    gate: "基于用户反馈、市场数据、成本分析决定：持续优化 / 改款升级 / EOL停产",
+    refs: ["大疆", "影石", "Anker", "追觅"],
+    tasks: [
+      { title: "核心工作", items: [
+        "用户反馈收集与VOC(Voice of Customer)分析",
+        "OTA固件持续更新（功能增强/Bug修复/安全补丁）",
+        "售后维修体系运营（RMA流程、维修站管理）",
+        "市场数据跟踪：销量、退货率、NPS净推荐值",
+        "持续降本：物料替代、工艺优化、MOQ谈判",
+        "下一代产品规划：基于数据驱动的迭代路线图"
+      ]},
+      { title: "关键交付物", tags: ["用户反馈报告", "OTA更新", "质量月报", "成本优化方案", "下代规划"] },
+    ]
+  }
+];
+
+const tlWeights = [8,10,18,14,8,12,8,22];
+const totalW = tlWeights.reduce((a,b)=>a+b,0);
+let active = 0;
+
+function render() {
+  // Timeline
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = phases.map((p,i) => {
+    const w = (tlWeights[i]/totalW*100);
+    return `<div class="tl-seg" onclick="setActive(${i})" style="flex:${tlWeights[i]};background:${p.color};opacity:${i===active?1:0.35}" title="${p.name}"></div>`;
+  }).join('');
+
+  // Nav
+  const nav = document.getElementById('nav');
+  nav.innerHTML = phases.map((p,i) =>
+    `<button class="phase-btn ${i===active?'active':''}" onclick="setActive(${i})" style="${i===active?`background:${p.bgColor};color:${p.textColor};border-color:transparent`:''}">${p.short}</button>`
+  ).join('');
+
+  // Content
+  const p = phases[active];
+  let html = `<div class="phase-card active">`;
+  html += `<div class="phase-header">`;
+  html += `<div class="phase-num" style="background:${p.bgColor};color:${p.textColor}">${p.id+1}</div>`;
+  html += `<div><div class="phase-title">${p.name}</div><div class="phase-sub">周期：${p.duration}</div></div>`;
+  html += `</div>`;
+
+  // Ref companies
+  html += `<div class="ref-companies">${p.refs.map(r=>`<span class="ref-tag">${r}</span>`).join('')}</div>`;
+
+  // Tasks
+  p.tasks.forEach(section => {
+    html += `<div class="section-title">${section.title}</div>`;
+    if (section.items) {
+      html += `<ul class="task-list">`;
+      section.items.forEach(item => {
+        html += `<li style="--dot-color:${p.color}"><span style="position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:${p.tagBg};border:1.5px solid ${p.color}"></span>${item}</li>`;
+      });
+      html += `</ul>`;
+    }
+    if (section.tags) {
+      html += `<div class="deliverables">${section.tags.map(t=>`<span class="tag" style="background:${p.bgColor};color:${p.textColor}">${t}</span>`).join('')}</div>`;
+    }
+  });
+
+  // Gate
+  html += `<div class="gate" style="border-left-color:${p.gateColor};background:${p.bgColor}">`;
+  html += `<strong style="color:${p.textColor};font-size:13px">${p.gateTitle}</strong><br/>`;
+  html += `<span style="color:${p.textColor}">${p.gate}</span></div>`;
+
+  html += `</div>`;
+  document.getElementById('content').innerHTML = html;
+}
+
+function setActive(i) { active = i; render(); }
+render();
+</script>
